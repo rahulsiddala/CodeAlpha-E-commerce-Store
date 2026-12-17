@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart - CodeAlpha Store</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="CodeAlpha Store Home">
+        <div class="brand-mark">
+          <img src="images/logo.svg" alt="CodeAlpha logo">
+        </div>
+        <div class="brand-text">
+          <span class="brand-wordmark">Code<span class="highlight">Alpha</span></span>
+          <span class="brand-tagline">Explore <span class="plus-accent">Plus</span><span class="plus-spark">✦</span></span>
+        </div>
+      </a>
+
+      <div class="header-search">
+        <div class="search-input-wrapper">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="search-input" placeholder="Search gadgets, audio, laptops..." aria-label="Search products" onkeydown="if(event.key==='Enter') window.location.href='index.html';">
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Catalog</a>
+        <a href="cart.html" class="cart-nav-btn" aria-label="Shopping Cart">
+          <span>🛒 Cart</span>
+          <span class="cart-badge" style="display: none;">0</span>
+        </a>
+        <div id="nav-auth-section" style="display: flex; align-items: center; gap: 8px;">
+          <!-- Dynamically populated by app.js -->
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div style="display: flex; align-items: baseline; justify-content: space-between; margin: 28px 0 10px;">
+        <h1 style="font-size: 2rem; font-weight: 800; color: var(--dark);">Shopping Cart</h1>
+        <a href="index.html" style="font-weight: 600; font-size: 0.92rem;">← Continue Shopping</a>
+      </div>
+
+      <div class="cart-page-layout">
+        <!-- Cart Items List -->
+        <section id="cart-items-container" class="cart-items-wrapper">
+          <!-- Rendered dynamically by app.js -->
+        </section>
+
+        <!-- Order Summary Sidebar -->
+        <aside class="cart-summary-card">
+          <h2 class="summary-title">Order Summary</h2>
+
+          <div class="summary-row">
+            <span style="color: var(--text-muted);">Items Subtotal:</span>
+            <strong id="cart-subtotal">₹0</strong>
+          </div>
+
+          <div class="summary-row">
+            <span style="color: var(--text-muted);">Estimated Shipping:</span>
+            <strong style="color: var(--success);">Free</strong>
+          </div>
+
+          <div id="cart-discount-row" class="summary-row" style="display: none;">
+            <span style="color: var(--success); font-weight: 600;">Promo Discount:</span>
+            <strong id="cart-discount" style="color: var(--success);">-₹0</strong>
+          </div>
+
+          <div class="summary-row total">
+            <span>Total:</span>
+            <span id="cart-total" style="color: var(--primary);">₹0</span>
+          </div>
+
+          <!-- Promo Code Input -->
+          <div style="margin-top: 24px;">
+            <label for="coupon-input" style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 6px;">
+              Have a Promo Code?
+            </label>
+            <div class="coupon-group">
+              <input type="text" id="coupon-input" placeholder="e.g. CODEALPHA">
+              <button type="button" id="apply-coupon-btn" class="btn btn-secondary btn-sm">Apply</button>
+            </div>
+          </div>
+
+          <a href="checkout.html" id="checkout-btn" class="btn btn-primary btn-lg btn-block" style="margin-top: 20px;">
+            Proceed to Checkout →
+          </a>
+
+          <p style="font-size: 0.8rem; color: var(--text-muted); text-align: center; margin-top: 14px;">
+            🔒 Safe & Secure Demo Checkout
+          </p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border: none; padding-top: 0;">
+        <span>&copy; 2026 CodeAlpha E-Commerce Store. All rights reserved.</span>
+        <a href="index.html" style="color: #94a3b8;">Back to Catalog</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bagGrad" x1="8" y1="14" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2874F0"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <linearGradient id="ribbonPink" x1="16" y1="22" x2="42" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF3F6C"/>
+      <stop offset="100%" stop-color="#FF6B2B"/>
+    </linearGradient>
+    <linearGradient id="ribbonGold" x1="30" y1="22" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFD400"/>
+      <stop offset="100%" stop-color="#FF9F00"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Bag Handle -->
+  <path d="M23 18V14C23 9.02944 27.0294 5 32 5C36.9706 5 41 9.02944 41 14V18" stroke="#1E3A8A" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Main Shopping Bag Body -->
+  <rect x="8" y="16" width="48" height="43" rx="11" fill="url(#bagGrad)"/>
+
+  <!-- Subtle Inner Top Fold Highlight -->
+  <path d="M8 25C8 19.4772 12.4772 16 18 16H46C51.5228 16 56 19.4772 56 25V26H8V25Z" fill="#FFFFFF" fill-opacity="0.14"/>
+
+  <!-- Handle Rivets -->
+  <circle cx="23" cy="21" r="2.2" fill="#FFFFFF" fill-opacity="0.9"/>
+  <circle cx="41" cy="21" r="2.2" fill="#FFFFFF" fill-opacity="0.9"/>
+
+  <!-- Myntra-inspired Folded Ribbon Monogram ("A" / Stylized Crest) -->
+  <path d="M19 46L29.5 26.5C30.4 24.8 32.8 24.8 33.7 26.5L36.5 31.7L27.2 46H19Z" fill="url(#ribbonPink)"/>
+  <path d="M32 26.5L45 46H36.6L31.4 36.8L27.2 46L32 26.5Z" fill="url(#ribbonGold)"/>
+
+  <!-- Flipkart-inspired Dynamic Smile / Accent Swoosh -->
+  <path d="M22 49.5C28.5 53.2 36.5 53.2 43 49.5" stroke="#FFE500" stroke-width="3" stroke-linecap="round"/>
+</svg>

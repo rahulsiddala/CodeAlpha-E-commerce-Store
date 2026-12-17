@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeAlpha Store - Modern Premium Electronics & Accessories</title>
+  <meta name="description" content="Discover premium computing, audio, smartphones, wearables, and electronics accessories with lightning fast delivery.">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="CodeAlpha Store Home">
+        <div class="brand-mark">
+          <img src="images/logo.svg" alt="CodeAlpha logo">
+        </div>
+        <div class="brand-text">
+          <span class="brand-wordmark">Code<span class="highlight">Alpha</span></span>
+          <span class="brand-tagline">Explore <span class="plus-accent">Plus</span><span class="plus-spark">✦</span></span>
+        </div>
+      </a>
+
+      <div class="header-search">
+        <div class="search-input-wrapper">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="search-input" placeholder="Search gadgets, audio, laptops..." aria-label="Search products">
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link active">Catalog</a>
+        <a href="cart.html" class="cart-nav-btn" aria-label="Shopping Cart">
+          <span>🛒 Cart</span>
+          <span class="cart-badge" style="display: none;">0</span>
+        </a>
+        <div id="nav-auth-section" style="display: flex; align-items: center; gap: 8px;">
+          <!-- Dynamically populated by app.js -->
+          <a href="login.html" class="nav-link">Sign In</a>
+          <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-tag">✨ Next-Gen Tech Marketplace</div>
+          <h1 class="hero-title">
+            Elevate Your Everyday With <span>Next-Gen Devices</span>
+          </h1>
+          <p class="hero-subtitle">
+            Explore curated high-performance computing, immersive wireless acoustics, smart wearables, and everyday essentials crafted for speed and style.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalog-section" class="btn btn-primary btn-lg">Shop Featured Deals</a>
+            <a href="cart.html" class="btn btn-secondary btn-lg" style="background: rgba(255,255,255,0.15); color: white; border-color: rgba(255,255,255,0.3);">View Cart</a>
+          </div>
+        </div>
+
+        <div class="hero-banner-visual">
+          <div class="visual-badge">
+            <div class="visual-badge-icon">🚀</div>
+            <div class="visual-badge-text">
+              <h4>Ultra Fast Shipping</h4>
+              <p>Dispatched within 24 hours nationwide</p>
+            </div>
+          </div>
+          <div class="visual-badge">
+            <div class="visual-badge-icon">💎</div>
+            <div class="visual-badge-text">
+              <h4>100% Authentic Quality</h4>
+              <p>Direct manufacturer-backed guarantees</p>
+            </div>
+          </div>
+          <div class="visual-badge">
+            <div class="visual-badge-icon">💳</div>
+            <div class="visual-badge-text">
+              <h4>Zero-Risk Checkout</h4>
+              <p>Instant demo order verification</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- Feature Pillars Ribbon -->
+      <section class="features-ribbon">
+        <div class="feature-card">
+          <div class="feature-icon">🚚</div>
+          <div class="feature-info">
+            <h4>Free Express Shipping</h4>
+            <p>On all orders across the country</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <div class="feature-info">
+            <h4>1-Year Official Warranty</h4>
+            <p>Hassle-free hardware support</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔄</div>
+          <div class="feature-info">
+            <h4>7-Day Easy Returns</h4>
+            <p>Fast replacement guarantee</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💬</div>
+          <div class="feature-info">
+            <h4>24/7 Dedicated Support</h4>
+            <p>Expert guidance whenever you need</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Catalog Header & Controls -->
+      <section id="catalog-section" class="catalog-header">
+        <div class="section-head-title">
+          <h2>Featured Collection</h2>
+          <span id="product-count-badge" class="catalog-count-badge">Loading collection...</span>
+        </div>
+
+        <div class="filter-bar">
+          <!-- Dynamic Category Pills -->
+          <div id="category-pills" class="category-pills">
+            <button class="category-pill active" data-category="All">All</button>
+          </div>
+
+          <!-- Sort Selector -->
+          <div class="filter-controls">
+            <label for="sort-select" style="font-size: 0.88rem; font-weight: 600; color: var(--text-muted);">Sort by:</label>
+            <select id="sort-select" class="filter-select">
+              <option value="default">Featured</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+              <option value="rating_desc">Highest Rated</option>
+              <option value="name_asc">Name: A to Z</option>
+              <option value="name_desc">Name: Z to A</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Products Grid -->
+      <section id="product-list" class="product-grid" aria-label="Product listings">
+        <!-- Rendered dynamically by app.js -->
+      </section>
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo" style="margin-bottom: 14px;">
+            <div class="brand-mark">
+              <img src="images/logo.svg" alt="CodeAlpha logo">
+            </div>
+            <div class="brand-text">
+              <span class="brand-wordmark brand-wordmark--light">Code<span class="highlight">Alpha</span></span>
+              <span class="brand-tagline brand-tagline--light">Explore <span class="plus-accent">Plus</span><span class="plus-spark">✦</span></span>
+            </div>
+          </a>
+          <p>
+            Your premium destination for cutting-edge electronics, personal computing, high-fidelity audio, and modern smart lifestyle gadgets.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">All Products</a></li>
+            <li><a href="cart.html">View Cart</a></li>
+            <li><a href="checkout.html">Checkout</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Account</h4>
+          <ul class="footer-links">
+            <li><a href="login.html">Sign In</a></li>
+            <li><a href="register.html">Create Account</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Project Note</h4>
+          <p style="font-size: 0.85rem; color: #64748b; line-height: 1.5;">
+            Built for the CodeAlpha Full-Stack Internship. Includes full Express backend, SQLite persistence, and demo order workflows.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 CodeAlpha E-Commerce Store. All rights reserved.</span>
+        <span>Secure Demo Application</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

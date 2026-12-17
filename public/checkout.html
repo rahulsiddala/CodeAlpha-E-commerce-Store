@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - CodeAlpha Store</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="CodeAlpha Store Home">
+        <div class="brand-mark">
+          <img src="images/logo.svg" alt="CodeAlpha logo">
+        </div>
+        <div class="brand-text">
+          <span class="brand-wordmark">Code<span class="highlight">Alpha</span></span>
+          <span class="brand-tagline">Explore <span class="plus-accent">Plus</span><span class="plus-spark">✦</span></span>
+        </div>
+      </a>
+
+      <div class="header-search">
+        <div class="search-input-wrapper">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="search-input" placeholder="Search gadgets, audio, laptops..." aria-label="Search products" onkeydown="if(event.key==='Enter') window.location.href='index.html';">
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Catalog</a>
+        <a href="cart.html" class="cart-nav-btn" aria-label="Shopping Cart">
+          <span>🛒 Cart</span>
+          <span class="cart-badge" style="display: none;">0</span>
+        </a>
+        <div id="nav-auth-section" style="display: flex; align-items: center; gap: 8px;">
+          <!-- Dynamically populated by app.js -->
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div style="display: flex; align-items: baseline; justify-content: space-between; margin: 28px 0 10px;">
+        <h1 style="font-size: 2rem; font-weight: 800; color: var(--dark);">Checkout</h1>
+        <a href="cart.html" style="font-weight: 600; font-size: 0.92rem;">← Back to Cart</a>
+      </div>
+
+      <!-- Auth Notice -->
+      <div id="checkout-auth-notice" class="alert alert-info" style="display: none; margin-bottom: 24px;">
+        <!-- Populated by checkout.js if user is not logged in -->
+      </div>
+
+      <form id="checkout-form">
+        <div class="checkout-grid">
+          <!-- Left Column: Forms -->
+          <div>
+            <!-- Shipping Details -->
+            <div class="checkout-box">
+              <h2 class="checkout-box-title">
+                <span class="step-num">1</span>
+                Shipping & Contact Information
+              </h2>
+
+              <div class="form-grid">
+                <div class="form-group col-full">
+                  <label for="checkout-name">Full Name *</label>
+                  <input type="text" id="checkout-name" class="form-control" placeholder="Enter recipient's full name" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="checkout-email">Email Address *</label>
+                  <input type="email" id="checkout-email" class="form-control" placeholder="order@example.com" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="checkout-phone">Phone Number *</label>
+                  <input type="tel" id="checkout-phone" class="form-control" placeholder="+91 98765 43210" required>
+                </div>
+
+                <div class="form-group col-full">
+                  <label for="checkout-address">Delivery Address *</label>
+                  <input type="text" id="checkout-address" class="form-control" placeholder="Flat / House No., Building, Street Name" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="checkout-city">City *</label>
+                  <input type="text" id="checkout-city" class="form-control" placeholder="e.g. Mumbai, Bengaluru" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="checkout-pincode">Postal / PIN Code *</label>
+                  <input type="text" id="checkout-pincode" class="form-control" placeholder="e.g. 400001" required>
+                </div>
+              </div>
+            </div>
+
+            <!-- Payment Method (Demo) -->
+            <div class="checkout-box">
+              <h2 class="checkout-box-title">
+                <span class="step-num">2</span>
+                Payment Method (Simulated Demo)
+              </h2>
+
+              <div class="payment-methods">
+                <label class="payment-option active">
+                  <input type="radio" name="paymentMethod" value="card" checked style="accent-color: var(--primary);">
+                  <span class="payment-icon">💳</span>
+                  <div class="payment-text">
+                    <strong>Credit / Debit Card (Demo)</strong>
+                    <span>Instant demo transaction processing</span>
+                  </div>
+                </label>
+
+                <label class="payment-option">
+                  <input type="radio" name="paymentMethod" value="upi" style="accent-color: var(--primary);">
+                  <span class="payment-icon">📱</span>
+                  <div class="payment-text">
+                    <strong>UPI / QR Payment (Demo)</strong>
+                    <span>Google Pay, PhonePe, Paytm simulation</span>
+                  </div>
+                </label>
+
+                <label class="payment-option">
+                  <input type="radio" name="paymentMethod" value="cod" style="accent-color: var(--primary);">
+                  <span class="payment-icon">💵</span>
+                  <div class="payment-text">
+                    <strong>Cash on Delivery (Demo)</strong>
+                    <span>Pay at your doorstep</span>
+                  </div>
+                </label>
+              </div>
+
+              <div style="margin-top: 24px;">
+                <button type="submit" id="place-order-button" class="btn btn-primary btn-lg btn-block">
+                  Confirm & Place Demo Order
+                </button>
+              </div>
+
+              <div id="checkout-message" style="display: none; margin-top: 18px;"></div>
+            </div>
+          </div>
+
+          <!-- Right Column: Order Summary -->
+          <aside class="cart-summary-card">
+            <h2 class="summary-title">Order Review</h2>
+
+            <div id="checkout-items" style="max-height: 320px; overflow-y: auto; margin-bottom: 20px;">
+              <!-- Items list rendered dynamically by checkout.js -->
+            </div>
+
+            <div class="summary-row">
+              <span style="color: var(--text-muted);">Items Subtotal:</span>
+              <strong id="checkout-subtotal">₹0</strong>
+            </div>
+
+            <div class="summary-row">
+              <span style="color: var(--text-muted);">Shipping:</span>
+              <strong style="color: var(--success);">Free (Express Delivery)</strong>
+            </div>
+
+            <div class="summary-row total">
+              <span>Total Payable:</span>
+              <span id="checkout-total" style="color: var(--primary);">₹0</span>
+            </div>
+
+            <div style="margin-top: 20px; padding: 14px; background: var(--bg-alt); border-radius: var(--radius-md); font-size: 0.82rem; color: var(--text-muted);">
+              <strong>Notice:</strong> This is a demo checkout flow. No real payment or money will be charged.
+            </div>
+          </aside>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border: none; padding-top: 0;">
+        <span>&copy; 2026 CodeAlpha E-Commerce Store. All rights reserved.</span>
+        <a href="index.html" style="color: #94a3b8;">Back to Catalog</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>
